@@ -26,7 +26,10 @@ d. Give me a report: each error with the original, the correction and the workin
    each mismatch with the syllabus; anything on a slide you could not read; each place
    where the slides seem to depend on something said aloud; each gap you could not
    resolve. Change nothing of substance until I have answered.
-e. After I answer, apply the fixes and put a change log at the top of each file.`
+e. For each place that depends on something said aloud, ask me about it one at a time,
+   or use the lecture transcript if I have put one in the folder. Mark everything you
+   add so I can review it.
+f. After I answer, apply the fixes and put a change log at the top of each file.`
 
 const SITE_PROMPT = `Build a website of interactive demonstrations for my course, one per chapter or topic.
 
@@ -327,46 +330,87 @@ export default function BehindTheScenes() {
                   for the text. That is how my own files began.
                 </>,
                 <>
-                  <strong>Convert to clean text.</strong> Each lecture becomes
-                  one plain-text file with real headings and one math notation
-                  throughout. I used Markdown, and any simple text format
-                  works. The PDF lets the tool look at each slide and catch
-                  equations and diagrams that are not stored as text. One
-                  problem I found along the way: my files used the letter x
-                  for multiplication, sometimes in problems that also had a
+                  <strong>Convert to clean text.</strong> Ask the tool to turn each
+                  lecture into one plain-text file with real headings. I used
+                  Markdown, and any simple text format works. Tell it to look
+                  at each slide in the PDF as well, so it catches equations
+                  and diagrams that are not stored as text. Then ask it to
+                  standardize the math notation across every file, in the
+                  form an AI agent reads most reliably. I learned to ask for
+                  this the hard way: my files used the letter x for
+                  multiplication, sometimes in problems that also had a
                   variable named x. The study buddy imitates the notation it
-                  sees, so its replies became confusing. The conversion now uses a
-                  multiplication sign that cannot be read as a variable.
+                  sees, so its replies became confusing. I had Claude Code
+                  rewrite every file with a multiplication sign that cannot
+                  be read as a variable, such as an asterisk.
                 </>,
                 <>
                   <strong>Add what you say aloud.</strong> Slides rarely hold
                   the whole lecture. Ask the tool to list the places where a
-                  slide seems to depend on something spoken, then read each
-                  converted file and fill those in. No tool can do this part
-                  for you.
+                  slide seems to depend on something spoken: a slide that is
+                  only a title or a picture, or a worked example that skips a
+                  step. It will find many of them and miss some, so read each
+                  converted file yourself as well. Then tell the tool how you
+                  will supply the missing material. There are four ways.
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-garnet-700">
+                    <li>
+                      <strong>Give it a recording.</strong> If your lectures
+                      are recorded, export the transcript or captions and put
+                      the file in the folder. Ask the tool to find what you
+                      said about each flagged slide and write it into the
+                      right place. This is the least work when a recording
+                      exists.
+                    </li>
+                    <li>
+                      <strong>Let it interview you.</strong> Ask the tool to
+                      take the flagged slides one at a time and ask you what
+                      you say there. Type or dictate each answer, and it
+                      writes the answer into the file.
+                    </li>
+                    <li>
+                      <strong>Use speaker notes.</strong> If you already keep
+                      notes under your slides, they come through with the
+                      text. Adding notes in PowerPoint also improves the
+                      slides for next term.
+                    </li>
+                    <li>
+                      <strong>Edit the files yourself.</strong> A text file
+                      opens in any editor. This suits a few small additions.
+                      Tell the tool afterwards, so it does not overwrite your
+                      edits.
+                    </li>
+                  </ul>
+                  <span className="mt-2 block">
+                    Whichever you choose, ask the tool to mark everything it
+                    adds, so you can review the additions without rereading
+                    the whole file.
+                  </span>
                 </>,
                 <>
-                  <strong>Recompute everything.</strong> Every worked example
-                  and homework solution is re-derived independently, not
-                  proofread. This catches the mistakes that survive in files
-                  used for years, including the kind proofreading misses: a
-                  correct final answer that rests on a wrong intermediate
-                  step.
+                  <strong>Recompute everything.</strong> Tell the tool to solve
+                  every worked example and homework problem itself and then
+                  compare its answer with yours. Say plainly that you do not
+                  want proofreading. A tool that is asked to proofread reads
+                  your solution and can be carried along by it. A tool that
+                  solves the problem first has to notice every difference,
+                  including a correct final answer that rests on a wrong
+                  intermediate step.
                 </>,
                 <>
                   <strong>Reconcile with this term.</strong> A new textbook
-                  edition had renumbered my chapters, so every chapter
-                  reference, problem number and cross-reference was checked
-                  against the current syllabus. Your version of this may be a
+                  edition had renumbered my chapters. I gave Claude Code this
+                  term’s syllabus and asked it to check every chapter
+                  reference, problem number and cross-reference against it,
+                  and to show me each mismatch. Your version of this may be a
                   changed schedule, a dropped topic or a new list of assigned
                   problems.
                 </>,
                 <>
-                  <strong>Resolve the gaps.</strong> A slide the tool could
-                  not read, a topic on the agenda but absent from the notes,
-                  or an assigned problem with no solution on file goes on a
-                  list of questions for you. The tool should never fill a gap
-                  from general knowledge.
+                  <strong>Resolve the gaps.</strong> Ask the tool for a list of
+                  questions: each slide it could not read, each topic on the
+                  agenda but absent from the notes, each assigned problem
+                  with no solution on file. Tell it never to fill a gap from
+                  general knowledge. Then answer the list.
                 </>,
               ]}
             />
@@ -376,10 +420,12 @@ export default function BehindTheScenes() {
               whole course to it.
             </p>
             <p>
-              Two rules make this part trustworthy. The tool reports and you
-              decide, because some apparent errors are deliberate, such as a
-              rounding convention you teach on purpose. And each cleaned file
-              carries a change log at the top, so you can see what differs
+              Two instructions make this part trustworthy, and both are in the
+              prompt below. First, tell the tool to report each correction it
+              proposes and to change nothing of substance until you answer.
+              Some apparent errors are deliberate, such as a rounding
+              convention you teach on purpose. Second, ask for a change log
+              at the top of each cleaned file, so you can see what differs
               from your original without rereading every line.
             </p>
             <p>
@@ -442,12 +488,16 @@ export default function BehindTheScenes() {
               version of each demo followed by many small corrections to
               layout, labels and wording. You do not need to read the code to
               make them. Open the page, look at it the way a student would,
-              and tell the tool in plain words what is wrong.
+              and tell the tool in plain words what is wrong. Mine were
+              requests such as moving a data table above a chart, keeping a
+              label inside its box, or listing every path before naming the
+              longest one.
             </p>
             <p>
-              Check the numbers yourself as well. Each demo opens with the
-              example from the lecture, so you can hold the page next to your
-              notes and compare.
+              Check the numbers yourself as well. Ask for each demo to open
+              with the example from your lecture, then hold the page next to
+              your notes and compare. Ask the tool to run the same comparison
+              and tell you what it found.
             </p>
 
             <h3 className="pt-4 text-xl font-semibold text-stone-900">
@@ -456,20 +506,23 @@ export default function BehindTheScenes() {
             <Bullets
               items={[
                 <>
-                  <strong>Open with the class example.</strong> Every demo
-                  starts with the same numbers the lecture used, so students
-                  recognize it and you can verify it.
+                  <strong>Open with the class example.</strong> Ask for
+                  every demo to start with the same numbers your lecture uses.
+                  Students recognize the problem, and you can verify the page
+                  against your notes.
                 </>,
                 <>
-                  <strong>Add a practice mode.</strong> Each page can hide its
-                  answers, create a random problem, and go back to the class
-                  data. Some pages also print a worksheet and its solutions.
+                  <strong>Add a practice mode.</strong> Ask for three
+                  buttons on every page: hide the answers, create a random
+                  problem, and go back to the class data. On some pages I
+                  also asked for a printable worksheet with its solutions.
                 </>,
                 <>
-                  <strong>Keep the math apart from the page.</strong> Each
-                  demo’s calculations live in their own file, separate from
-                  the code that draws the screen. That makes the math easier
-                  for the tool to check and for you to trust.
+                  <strong>Keep the math apart from the page.</strong> Ask the
+                  tool to put each demo’s calculations in their own file,
+                  separate from the code that draws the screen. Then you can
+                  ask it to check the math against your worked examples
+                  without the display getting in the way.
                 </>,
               ]}
             />
@@ -481,9 +534,10 @@ export default function BehindTheScenes() {
               The code lives in a GitHub repository, and a hosting service
               called Vercel is connected to it. Each time a change is pushed
               to GitHub, Vercel publishes the new version about a minute
-              later. You need an account with each. The tool can walk you
-              through setting both up, and after that, publishing is part of
-              asking for a change.
+              later. You need an account with each. Ask the tool
+              to walk you through creating them and connecting the two. After
+              that the routine is short: ask for a change, look at it on your
+              own computer, and tell the tool to publish it.
             </p>
             <p>
               One caution before you make your own code public: if your demos
@@ -497,10 +551,12 @@ export default function BehindTheScenes() {
             <p>
               The study buddy in Part 3 works in text and cannot show a
               picture. The demos draw the pictures, and they show answers,
-              but they never check a student’s work. So the study buddy sends
-              students here for anything visual, and students bring their
-              work on a random problem back to the study buddy to have it
-              checked.
+              but they never check a student’s work. To connect them, I had Claude Code
+              read this site’s code and add a section to the study buddy’s
+              prompt. It lists each demo page and what it shows, and tells
+              the agent to send students here for anything visual. It also
+              tells the agent to have students create a random problem here,
+              hide the answers, and bring their work back to be checked.
             </p>
           </div>
         </article>
@@ -605,7 +661,10 @@ export default function BehindTheScenes() {
               all. The agent should say it cannot find it. Before my prompt
               had a rule about this, an agent answered such a question with
               well-known examples from general knowledge and presented them as
-              mine.
+              mine. I showed Claude Code that reply and had it add a rule to
+              the prompt: anything attributed to me must come from a file, and
+              when a search finds nothing the agent says so and attributes
+              nothing to me.
             </p>
           </Stage>
 
@@ -628,9 +687,10 @@ export default function BehindTheScenes() {
             />
             <p>
               Students add to this list later. Mine told me the text-only
-              agent was weak on topics that are pictures at heart, and the
-              next prompt got a section on what to do when a question depends
-              on a chart or a map.
+              agent was weak on topics that are pictures at heart. I passed
+              that complaint to Claude Code with a few ideas of my own, and
+              it wrote a section of the next prompt on what to do when a
+              question depends on a chart or a map.
             </p>
           </Stage>
 
@@ -704,10 +764,11 @@ export default function BehindTheScenes() {
 
           <Stage n={4} title="Test it with simulated students">
             <p>
-              This is the stage that made the prompts trustworthy. The tool
-              starts a second AI agent, gives it the draft prompt, and tells
-              it to respond only as the tutor. It then plays a student, turn
-              by turn, and records what happens.
+              This is the stage that made the prompts trustworthy. You ask the
+              tool to start a second AI agent, give it the draft prompt, and
+              tell it to respond only as the tutor. The tool then plays a
+              student, turn by turn, and records what happens. When you ask,
+              include these instructions.
             </p>
             <Bullets
               items={[
@@ -728,32 +789,37 @@ export default function BehindTheScenes() {
                   only works on well-formed questions does not work.
                 </>,
                 <>
-                  <strong>Check every generated problem by hand.</strong> A
-                  tutor’s broken problem costs a student more confidence than
-                  any wrong answer of their own.
+                  <strong>Have every generated problem checked.</strong> Tell
+                  the tool to work each problem the tutor invents and compare
+                  answers. A tutor’s broken problem costs a student more
+                  confidence than any wrong answer of their own.
                 </>,
                 <>
-                  <strong>Keep the transcripts.</strong> When a rule in the
-                  prompt exists because of an observed failure, the transcript
-                  is the record of why.
+                  <strong>Ask for a transcript file for each run.</strong> When
+                  a rule in the prompt exists because of an observed failure,
+                  the transcript is the record of why.
                 </>,
               ]}
             />
-            <p>Three findings from my runs, to show the kind of thing this catches:</p>
+            <p>
+              Three findings from my runs, to show the kind of thing this
+              catches. For each one I had Claude Code change the prompt and
+              then run the same student again.
+            </p>
             <Table
-              head={['What the test showed', 'The fix']}
+              head={['What the test showed', 'What I had changed in the prompt']}
               rows={[
                 [
                   'A student made the most common mistake on a multiple-choice problem, found no matching option, and picked the nearest one',
-                  'The check before sending now requires the most likely wrong answer to be among the options',
+                  'A new item in the list the agent runs before sending a problem: the most likely wrong answer must be among the options',
                 ],
                 [
                   'After a student used the wrong method, the tutor named the error and then gave the full solution in the same message',
-                  'A wrong-method attempt does not count as having worked the problem. The tutor names the error and hands the problem back',
+                  'A new rule: a wrong-method attempt does not count as having worked the problem. The tutor names the error and hands the problem back',
                 ],
                 [
                   'A student relayed what another section’s exam had contained. The tutor declined to discuss it, then drilled exactly those topics',
-                  'Relayed exam content must not steer the session. The tutor runs its normal plan',
+                  'A new rule: relayed exam content must not steer the session. The tutor says it cannot use it and runs its normal plan',
                 ],
               ]}
             />
@@ -761,8 +827,9 @@ export default function BehindTheScenes() {
 
           <Stage n={5} title="Fix, then run it again">
             <p>
-              A fix proves nothing until the same personas are re-run from the
-              same openings. In my runs most fixes held. One over-corrected: a
+              After each round of fixes, tell the tool to run the same personas
+              again from the same openings. A fix proves nothing until then.
+              In my runs most fixes held. One over-corrected: a
               rule that sent struggling students back to a prerequisite began
               firing on students who had answered correctly. Only a re-run
               shows that.
@@ -801,9 +868,10 @@ export default function BehindTheScenes() {
                 then not apply it to the next thing it wrote.
               </p>
               <p>
-                <strong>Build each problem from the answer.</strong> The agent
-                picks the answer first and constructs the problem that yields
-                it, then solves the problem again from the page. Problems
+                <strong>Build each problem from the answer.</strong> I had
+                the prompt tell the agent to pick the answer first, construct
+                the problem that yields it, and then solve the problem again
+                from the page. Problems
                 written forward from a story more often come out unsolvable or
                 with ugly numbers.
               </p>
@@ -812,11 +880,13 @@ export default function BehindTheScenes() {
                 Simple generated problems stayed correct across long sessions.
                 Problems with many facts and deliberate distractors failed
                 more often, and in a different way: a needed fact was missing.
-                Those got an extra check.
+                I had Claude Code add an extra check to the prompt for those
+                problems: solve it from the page, list the facts used, and
+                confirm nothing needed is missing.
               </p>
               <p>
                 <strong>Say what the agent cannot do.</strong> A text-only
-                agent cannot show a chart. Mine now says so once, works from
+                agent cannot show a chart. I had the prompt changed so that mine says so once, works from
                 the table behind the picture, and sends students to the
                 interactive demos on this site for the picture itself.
               </p>
