@@ -34,7 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span>
             MGSC 395 · Operations Management · Darla Moore School of Business
           </span>
-          {/* quiet door to the instructor page: a shushing face */}
+          {/* quiet door to the instructor page: a mortarboard */}
           <Link
             to="/behind-the-scenes"
             title="Behind the scenes, for instructors"
@@ -51,11 +51,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <circle cx="12" cy="12" r="9.2" />
-              <path d="M8.2 9.6h1.6M14.2 9.6h1.6" />
-              <path d="M10.2 14.4h3.6" />
-              {/* the finger over the lips */}
-              <path d="M12 11.6v8" strokeWidth="2.6" />
+              <path d="M12 4 2 9l10 5 10-5-10-5z" />
+              <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+              <path d="M22 9v6" />
             </svg>
           </Link>
         </div>
