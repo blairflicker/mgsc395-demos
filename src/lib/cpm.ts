@@ -207,7 +207,7 @@ export function nextActivityId(inputs: ActivityInput[]): string | null {
 /**
  * A random practice project: 7–9 activities in 3–4 precedence layers,
  * each later activity following one or two earlier ones. Always a DAG,
- * letters always in topological order (like the textbook's problems).
+ * letters always in topological order (like the class problems).
  */
 export function randomProject(): ActivityInput[] {
   const n = 7 + Math.floor(Math.random() * 3)
@@ -255,7 +255,7 @@ export interface NetworkLayout {
 }
 
 /**
- * Node positions matching the textbook's figure for the St. John's
+ * Node positions matching the lecture figure for the St. John's
  * Hospital network: A's subtree across the top half (I / A–F–K lanes),
  * C–G through the middle, B–D–H–J along the bottom with E below, and J
  * sitting directly under K.
@@ -278,7 +278,7 @@ const CLASS_LAYOUT_H = 590
 
 /** true when every activity is a class activity and every precedence is a
  *  class precedence — i.e. the project is St. John's or a piece of it
- *  (activities hidden, edges removed), so the textbook positions apply */
+ *  (activities hidden, edges removed), so the lecture positions apply */
 function isClassSubset(inputs: ActivityInput[]): boolean {
   if (inputs.length === 0) return false
   const classPreds: Record<string, Set<string>> = Object.fromEntries(
@@ -295,7 +295,7 @@ function isClassSubset(inputs: ActivityInput[]): boolean {
  * Layer = longest chain of predecessors; within a layer, nodes are ordered
  * by the average vertical position of their predecessors to limit arrow
  * crossings. The class project (or any piece of it) instead uses the
- * textbook figure's positions, so the on-screen network matches the book
+ * lecture figure's positions, so the on-screen network matches the slides
  * and nodes stay put as activities are hidden and shown. Shared by the
  * on-screen network and the PDF worksheet.
  */

@@ -133,7 +133,7 @@ function StepBox({
 }
 
 /**
- * The problem in the format of the lecture slides, the book, and the
+ * The problem in the format of the lecture slides and the
  * homework: overall attributes, then one row per process step, then a
  * shipping row for the finished goods. Uptime and operators are fixed in
  * every problem this course uses, so they are stated, not modeled.
@@ -473,7 +473,7 @@ export default function Ch5LeanSystems() {
         {showTable && (
           <div className="mt-4 border-t border-stone-100 pt-4">
             <p className="mb-2 text-xs text-stone-500">
-              As the slides, the book, and the homework state it.
+              As the slides and the homework state it.
             </p>
             <ProblemTable sc={sc} />
           </div>

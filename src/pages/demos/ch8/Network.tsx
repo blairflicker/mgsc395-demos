@@ -73,7 +73,7 @@ function buildEdges(schedule: CpmSchedule, layout: ResolvedLayout): Edge[] {
   }
 
   /** edges between two vertically stacked ACTIVITY nodes connect
-   *  top-to-bottom (like J → K in the textbook figure); arrows to and from
+   *  top-to-bottom (like J → K in the lecture figure); arrows to and from
    *  the Start/Finish pills always run horizontally */
   const isVertical = (e: { from: string; to: string }) =>
     e.from !== 'START' &&
@@ -248,7 +248,7 @@ function KeyNode() {
 /**
  * The project network: an SVG DAG, Start on the left, Finish on the right,
  * laid out automatically from the precedence structure (the class project
- * uses the textbook figure's arrangement). Every activity box is draggable,
+ * uses the lecture figure's arrangement). Every activity box is draggable,
  * and the arrangement is passed back up so the PDF worksheet matches.
  */
 export const Network = memo(function Network({

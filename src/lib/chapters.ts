@@ -15,9 +15,8 @@ export interface Chapter {
 }
 
 /**
- * Chapter numbers follow the 14th edition of Krajewski & Malhotra,
- * Operations Management: Processes and Supply Chains. Chapters 2, 11, 12,
- * 13 and Supplement C are not taught, so the numbering has gaps.
+ * Chapter numbers follow the course syllabus. Not every chapter is
+ * taught, so the numbering has gaps.
  */
 export const chapters: Chapter[] = [
   // ── Exam 1 ──────────────────────────────────────────────
