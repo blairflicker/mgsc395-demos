@@ -10,33 +10,42 @@ import { useState } from 'react'
 
 const SOURCES_PROMPT = `Prepare my course materials for an AI study buddy. Do not draft the agent's prompt yet.
 
-My materials are in this folder: [lecture notes, homework solutions, this term's syllabus].
+My materials are in this folder: [slide decks, a PDF export of each deck, homework
+solutions, this term's syllabus]. Work from these original files.
 
-a. Convert each lecture and homework file to Markdown: one file per chapter or topic,
-   consistent headings, and one math notation throughout.
+a. Convert each lecture and homework file to Markdown or another plain-text format: one
+   file per chapter or topic, consistent headings, and one math notation throughout.
+   For slides, take the text, speaker notes and tables from the slide file, and look at
+   the PDF pages for equations and diagrams that are not stored as text. Describe each
+   diagram in words. Use a multiplication sign that cannot be mistaken for a variable.
 b. Independently recompute every worked number. Do not proofread; re-derive each one.
 c. Compare everything against this term's syllabus: chapter and problem numbers,
    assigned problems, dropped or added topics, and cross-references between files.
 d. Give me a report: each error with the original, the correction and the working;
-   each mismatch with the syllabus; each gap you could not resolve.
-   Change nothing of substance until I have answered.
+   each mismatch with the syllabus; anything on a slide you could not read; each place
+   where the slides seem to depend on something said aloud; each gap you could not
+   resolve. Change nothing of substance until I have answered.
 e. After I answer, apply the fixes and put a change log at the top of each file.`
 
 const KICKOFF_PROMPT = `I teach [course]. I want to build an AI study buddy that helps students prepare for
 [exam or unit]. It will run on [platform and model]. That platform [can / cannot] search
 uploaded files, and it [can / cannot] display equations.
 
-My materials are in this folder: [syllabus, lecture notes, homework solutions, and any
-earlier prompt]. Work through the stages below in order. Stop at the end of each stage
+My materials are in this folder: [syllabus, slide decks, a PDF export of each deck,
+homework solutions, and any earlier prompt]. Work through the stages below in order. Stop at the end of each stage
 and wait for me.
 
 STAGE 1 - PREPARE THE SOURCES
-Convert each lecture and homework file to Markdown: one file per chapter or topic,
-consistent headings, one math notation throughout. Independently recompute every worked
-number; re-derive, do not proofread. Compare everything against this term's syllabus:
-numbering, assigned problems, dropped or added topics, cross-references. Report each
-error with the original, the correction and the working, and each gap you could not
-resolve. Change nothing of substance until I answer. Then apply the fixes and put a
+Work from my original files. Convert each lecture and homework file to Markdown or
+another plain-text format: one file per chapter or topic, consistent headings, one math
+notation throughout, and a multiplication sign that cannot be mistaken for a variable.
+For slides, take the text, speaker notes and tables from the slide file, and look at the
+PDF pages for equations and diagrams that are not stored as text. Independently
+recompute every worked number; re-derive, do not proofread. Compare everything against
+this term's syllabus: numbering, assigned problems, dropped or added topics,
+cross-references. Report each error with the original, the correction and the working;
+anything you could not read; each place where the slides seem to depend on something
+said aloud; and each gap you could not resolve. Change nothing of substance until I answer. Then apply the fixes and put a
 change log at the top of each file.
 
 STAGE 2 - INTERVIEW ME
@@ -282,26 +291,45 @@ export default function BehindTheScenes() {
             <p>
               Do this before any prompt is written. The agent will teach from
               your files, so an error in a file becomes an error taught to
-              students with your name on it. My materials were text exports of
-              last year’s lecture notes and homework solutions, and they
-              needed four kinds of work.
+              students with your name on it. A clean, corrected and complete
+              set of source files was the foundation for everything that
+              followed.
+            </p>
+            <p>
+              Start from your original files. If your lectures are PowerPoint
+              slides, point the tool at the slide files themselves. It can
+              pull out the text, the speaker notes and the tables directly.
+              If you also export each deck to PDF, it can look at the slides
+              and catch equations and diagrams that are not stored as text.
+              This is more faithful than pasting slides into a chat window and
+              asking for the text, which is how my own files began.
+            </p>
+            <p>
+              Slides rarely hold everything you say in class. Plan to read
+              each converted file and add what is missing, or ask the tool to
+              list the places where a slide seems to depend on something said
+              aloud. The work has four parts.
             </p>
             <Bullets
               items={[
                 <>
-                  <strong>Convert to clean text.</strong> Each lecture became
-                  one Markdown file with real headings and one math notation
-                  throughout. The agent imitates the notation it sees. Where
-                  my files used the letter x for multiplication, the agent
-                  copied it into replies in which x was also a variable.
+                  <strong>Convert to clean text.</strong> Each lecture becomes
+                  one plain-text file with real headings and one math notation
+                  throughout. I used Markdown, and any simple text format
+                  works. One problem I found along the way: my files used the
+                  letter x for multiplication, sometimes in problems that also
+                  had a variable named x. The agent imitates the notation it
+                  sees, so its replies became confusing. The conversion now
+                  uses a multiplication sign that cannot be read as a
+                  variable.
                 </>,
                 <>
                   <strong>Recompute everything.</strong> Every worked example
-                  and homework solution was re-derived independently, not
-                  proofread. In one exam’s solution file this found five
-                  arithmetic errors. One of them had a correct final answer
-                  and a wrong intermediate sum, which only a student checking
-                  the work line by line would have met.
+                  and homework solution is re-derived independently, not
+                  proofread. This catches the mistakes that survive in files
+                  used for years, including the kind proofreading misses: a
+                  correct final answer that rests on a wrong intermediate
+                  step.
                 </>,
                 <>
                   <strong>Reconcile with this term.</strong> A new textbook
