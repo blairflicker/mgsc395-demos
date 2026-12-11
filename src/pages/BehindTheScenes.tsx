@@ -8,7 +8,8 @@ import { useState } from 'react'
 
 /* ── Prompts offered for copying ───────────────────────────────────────── */
 
-const SOURCES_PROMPT = `Prepare my course materials for an AI study buddy. Do not draft the agent's prompt yet.
+const SOURCES_PROMPT = `Prepare my course materials as a clean set of text files. Do not build anything from
+them yet.
 
 My materials are in this folder: [slide decks, a PDF export of each deck, homework
 solutions, this term's syllabus]. Work from these original files.
@@ -27,26 +28,54 @@ d. Give me a report: each error with the original, the correction and the workin
    resolve. Change nothing of substance until I have answered.
 e. After I answer, apply the fixes and put a change log at the top of each file.`
 
+const SITE_PROMPT = `Build a website of interactive demonstrations for my course, one per chapter or topic.
+
+My cleaned lecture notes are Markdown files in this folder: [path]. Read them all first.
+
+1. Propose one demo per chapter: what the student changes, what responds on screen, and
+   which lecture example the demo opens with. Wait for my approval.
+2. Build the site with Vite, React, TypeScript and Tailwind CSS: a home page that lists
+   every demo, and one page per demo. Keep each demo's calculations in their own file,
+   separate from the page that displays them.
+3. Each demo opens with the numbers from my lecture example, so I can check it against
+   my notes. Add a practice mode: hide the answers, create a random problem, and go back
+   to the class data.
+4. Build one demo first and show it to me running on my computer before you build the
+   rest.
+5. Check each demo's calculations against the worked example in my notes, and tell me
+   what you checked and what you found.
+6. When I am happy with it, help me put the code on GitHub and deploy it on Vercel, so
+   that each change I push updates the live site. Walk me through any accounts I need.`
+
+const FORK_PROMPT = `Clone https://github.com/blairflicker/mgsc395-demos into a new folder and run it on my
+computer so I can look at it.
+
+Then read my cleaned lecture notes in [path] and propose how to adapt the site to my
+course: which demos to keep, which to replace, which new ones to build, and what to
+rename (course name, colors, chapter list). Wait for my approval before you change
+anything.
+
+Keep the site's structure: one page per demo, calculations in their own files, each
+demo opening with my lecture example, and a practice mode. Remove the pages I do not
+need, including the behind-the-scenes page. Check each demo's calculations against the
+worked example in my notes.
+
+When I am happy with it, help me put it in my own GitHub repository and deploy it on
+Vercel. Walk me through any accounts I need.`
+
 const KICKOFF_PROMPT = `I teach [course]. I want to build an AI study buddy that helps students prepare for
 [exam or unit]. It will run on [platform and model]. That platform [can / cannot] search
 uploaded files, and it [can / cannot] display equations.
 
-My materials are in this folder: [syllabus, slide decks, a PDF export of each deck,
-homework solutions, and any earlier prompt]. Work through the stages below in order. Stop at the end of each stage
-and wait for me.
+My cleaned lecture notes, worked homework solutions and syllabus are in this folder:
+[path]. They have already been converted and checked. Work through the stages below in
+order. Stop at the end of each stage and wait for me.
 
-STAGE 1 - PREPARE THE SOURCES
-Work from my original files. Convert each lecture and homework file to Markdown or
-another plain-text format: one file per chapter or topic, consistent headings, one math
-notation throughout, and a multiplication sign that cannot be mistaken for a variable.
-For slides, take the text, speaker notes and tables from the slide file, and look at the
-PDF pages for equations and diagrams that are not stored as text. Independently
-recompute every worked number; re-derive, do not proofread. Compare everything against
-this term's syllabus: numbering, assigned problems, dropped or added topics,
-cross-references. Report each error with the original, the correction and the working;
-anything you could not read; each place where the slides seem to depend on something
-said aloud; and each gap you could not resolve. Change nothing of substance until I answer. Then apply the fixes and put a
-change log at the top of each file.
+STAGE 1 - DECIDE WHAT GOES WHERE
+Propose which material goes in the system prompt and which goes in searchable files.
+Anything that must be exact and always available (dates, format, scope, formulas, rules)
+belongs in the system prompt. Bulk material that is consulted occasionally belongs in
+files. Tell me what to upload.
 
 STAGE 2 - INTERVIEW ME
 Ask me, a few questions at a time, until you could write this exam's study guide
@@ -55,13 +84,7 @@ in scope and what is explicitly out; how hard exam questions are compared with l
 examples and homework; the specific mistakes students make on each topic; how much help
 the agent should give before a student has tried; and what it must never do.
 
-STAGE 3 - DECIDE WHAT GOES WHERE
-Propose which material goes in the system prompt and which goes in searchable files.
-Anything that must be exact and always available (dates, format, scope, formulas, rules)
-belongs in the system prompt. Bulk material that is consulted occasionally belongs in
-files. Tell me what to upload.
-
-STAGE 4 - DRAFT THE SYSTEM PROMPT
+STAGE 3 - DRAFT THE SYSTEM PROMPT
 Write it in sections: the exam; scope, including an explicit out-of-scope list; the
 materials and how to use them; how a session runs, with a short diagnostic; difficulty
 levels; how to generate a problem, answer first, with a numbered check to run before
@@ -71,7 +94,7 @@ checkable operation (a table, a numbered check, an explicit gate) and not a prin
 Anything the agent attributes to me must come from a file, and when a search finds
 nothing it must say so.
 
-STAGE 5 - TEST IT WITH SIMULATED STUDENTS
+STAGE 4 - TEST IT WITH SIMULATED STUDENTS
 Write four to six student personas, each aimed at one way the agent could fail: one who
 wants answers handed over, one who is anxious, one who is overconfident, one who drifts
 out of scope, one who has two days left. They type the way students type. For each
@@ -80,7 +103,7 @@ system prompt, and play the student for at least five turns. Check every problem
 tutor generates by working it yourself. Record in a transcript file what held and what
 failed, quoting the tutor.
 
-STAGE 6 - FIX AND RE-RUN
+STAGE 5 - FIX AND RE-RUN
 Fix each failure with a concrete check or rule, not with stronger wording. Re-run the
 same personas from the same openings to confirm each fix, and look for fixes that
 over-corrected. Keep design notes: what changed, why, and what is still untested.`
@@ -225,19 +248,33 @@ export default function BehindTheScenes() {
       </section>
 
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <nav className="grid gap-4 sm:grid-cols-2">
+        <nav className="grid gap-4 sm:grid-cols-3">
           <a
-            href="#this-site"
-            className="rounded-xl border border-dashed border-stone-300 bg-white p-5 opacity-80"
+            href="#foundation"
+            className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-garnet-300 hover:shadow-md"
           >
             <span className="text-xs font-semibold tracking-wide text-garnet-800 uppercase">
               Part 1
             </span>
             <h2 className="mt-1 text-lg font-semibold text-stone-900">
-              Building this site
+              The foundation
             </h2>
             <p className="mt-1 text-sm text-stone-600">
-              How the interactive demos were made. Coming soon.
+              Your lectures and solutions as clean, checked text files in one folder.
+            </p>
+          </a>
+          <a
+            href="#this-site"
+            className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-garnet-300 hover:shadow-md"
+          >
+            <span className="text-xs font-semibold tracking-wide text-garnet-800 uppercase">
+              Part 2
+            </span>
+            <h2 className="mt-1 text-lg font-semibold text-stone-900">
+              Building the site
+            </h2>
+            <p className="mt-1 text-sm text-stone-600">
+              Interactive demos like the ones here, built from those files.
             </p>
           </a>
           <a
@@ -245,87 +282,37 @@ export default function BehindTheScenes() {
             className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-garnet-300 hover:shadow-md"
           >
             <span className="text-xs font-semibold tracking-wide text-garnet-800 uppercase">
-              Part 2
+              Part 3
             </span>
             <h2 className="mt-1 text-lg font-semibold text-stone-900">
               Building a study buddy
             </h2>
             <p className="mt-1 text-sm text-stone-600">
-              An AI coach for one exam, built from your own materials and
-              tested before students see it.
+              An AI coach for one exam, built from the same files and tested first.
             </p>
           </a>
         </nav>
 
         {/* ── Part 1 ─────────────────────────────────────────────────── */}
-        <article
-          id="this-site"
-          className="scroll-mt-6 pt-12"
-        >
+        <article id="foundation" className="scroll-mt-6 pt-12">
           <p className="mb-1 text-xs font-semibold tracking-widest text-garnet-800 uppercase">
             Part 1
           </p>
           <h2 className="mb-4 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-            Building this site
+            The foundation
           </h2>
-          <p className="text-[15px] leading-relaxed text-stone-700">
-            How the interactive demos were made, and how you could make your
-            own. Coming soon.
-          </p>
-        </article>
-
-        {/* ── Part 2 ─────────────────────────────────────────────────── */}
-        <article
-          id="study-buddy"
-          className="mt-14 scroll-mt-6 border-t border-stone-200 pt-12"
-        >
-          <p className="mb-1 text-xs font-semibold tracking-widest text-garnet-800 uppercase">
-            Part 2
-          </p>
-          <h2 className="mb-4 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-            Building a study buddy
-          </h2>
-
           <div className="space-y-4 text-[15px] leading-relaxed text-stone-700">
             <p>
-              A study buddy is a chat agent that coaches students for one
-              exam. It gets a long set of instructions (the system prompt) and
-              a set of course files it can search. Students use it to find
-              their weak spots, practice at exam difficulty, and have their
-              work checked.
+              Everything else on this page starts from one thing: your
+              lectures and worked solutions as a clean, corrected and complete
+              set of text files in one folder. The site in Part 2 and the
+              study buddy in Part 3 are both built by pointing a tool at that
+              folder.
             </p>
             <p>
-              I built one for each exam in this course with an agentic coding
-              tool, Claude Code. The tool read my materials, asked me
-              questions, wrote the system prompt, and then tested the prompt
-              against simulated students. This page describes that process so
-              you can run it on your own course. You need a tool of that kind,
-              a folder with your course materials, and a chat platform where
-              the finished agent will live.
-            </p>
-          </div>
-
-          <div className="mt-6 rounded-xl border border-garnet-200 bg-garnet-50 p-5 text-[15px] leading-relaxed text-stone-800">
-            <p className="mb-2 font-semibold text-garnet-950">
-              The main lesson
-            </p>
-            <p>
-              The wording of the prompt mattered less than the process that
-              produced it. Three things did the work: sources that had been
-              cleaned and checked, my own decisions about the exam, and
-              testing against simulated students. Most of the rules in the
-              finished prompts exist because a test showed the agent getting
-              something wrong.
-            </p>
-          </div>
-
-          <Stage n={1} title="Prepare the sources">
-            <p>
-              Do this before any prompt is written. The agent will teach from
-              your files, so an error in a file becomes an error taught to
-              students with your name on it. A clean, corrected and complete
-              set of source files was the foundation for everything that
-              followed.
+              Do this first and do it carefully. An error in a file becomes an
+              error on a web page, or an error taught to students by an agent,
+              with your name on it.
             </p>
             <p>The work runs in this order.</p>
             <Steps
@@ -347,8 +334,8 @@ export default function BehindTheScenes() {
                   equations and diagrams that are not stored as text. One
                   problem I found along the way: my files used the letter x
                   for multiplication, sometimes in problems that also had a
-                  variable named x. The agent imitates the notation it sees,
-                  so its replies became confusing. The conversion now uses a
+                  variable named x. The study buddy imitates the notation it
+                  sees, so its replies became confusing. The conversion now uses a
                   multiplication sign that cannot be read as a variable.
                 </>,
                 <>
@@ -389,20 +376,181 @@ export default function BehindTheScenes() {
               whole course to it.
             </p>
             <p>
-              Two rules make this stage trustworthy. The tool reports and you
+              Two rules make this part trustworthy. The tool reports and you
               decide, because some apparent errors are deliberate, such as a
               rounding convention you teach on purpose. And each cleaned file
               carries a change log at the top, so you can see what differs
               from your original without rereading every line.
             </p>
             <p>
-              This stage is useful by itself. Even if you never build an
-              agent, you get your worked solutions independently checked.
+              This part is useful by itself. Even if you build nothing else,
+              you get your worked solutions independently checked.
             </p>
             <CopyBlock label="Prompt: prepare the sources" text={SOURCES_PROMPT} />
-          </Stage>
+          </div>
+        </article>
 
-          <Stage n={2} title="Decide what goes in the prompt and what goes in files">
+        {/* ── Part 2 ─────────────────────────────────────────────────── */}
+        <article id="this-site" className="mt-14 scroll-mt-6 border-t border-stone-200 pt-12">
+          <p className="mb-1 text-xs font-semibold tracking-widest text-garnet-800 uppercase">
+            Part 2
+          </p>
+          <h2 className="mb-4 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+            Building the site
+          </h2>
+          <div className="space-y-4 text-[15px] leading-relaxed text-stone-700">
+            <p>
+              This site has one interactive demonstration for each chapter I
+              teach. Students change the inputs and watch the math respond.
+              The starting point is the folder of lecture files from Part 1.
+              Point a tool like Claude Code at that folder, ask for a site of
+              interactive demos, and it will make a reasonable first draft.
+            </p>
+
+            <h3 className="pt-4 text-xl font-semibold text-stone-900">
+              Two ways to start
+            </h3>
+            <p>
+              <strong>From your own notes.</strong> The tool reads your
+              lecture files, proposes a demo for each chapter, and builds the
+              site from nothing. Use this when your course has little in
+              common with mine.
+            </p>
+            <CopyBlock label="Prompt: build a demo site from my notes" text={SITE_PROMPT} />
+            <p>
+              <strong>From this site.</strong> The code for this site is
+              public at{' '}
+              <a
+                href="https://github.com/blairflicker/mgsc395-demos"
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-garnet-800 underline decoration-garnet-300 underline-offset-2 hover:text-garnet-950"
+              >
+                github.com/blairflicker/mgsc395-demos
+              </a>
+              . Your tool can copy all of it and adapt it to your course. Use
+              this when you teach similar material, or when you want the
+              layout and the practice mode without designing them again.
+            </p>
+            <CopyBlock label="Prompt: adapt this site to my course" text={FORK_PROMPT} />
+
+            <h3 className="pt-4 text-xl font-semibold text-stone-900">
+              What the first draft needs from you
+            </h3>
+            <p>
+              The first draft is a start. This site’s history is a first
+              version of each demo followed by many small corrections to
+              layout, labels and wording. You do not need to read the code to
+              make them. Open the page, look at it the way a student would,
+              and tell the tool in plain words what is wrong.
+            </p>
+            <p>
+              Check the numbers yourself as well. Each demo opens with the
+              example from the lecture, so you can hold the page next to your
+              notes and compare.
+            </p>
+
+            <h3 className="pt-4 text-xl font-semibold text-stone-900">
+              Choices worth copying
+            </h3>
+            <Bullets
+              items={[
+                <>
+                  <strong>Open with the class example.</strong> Every demo
+                  starts with the same numbers the lecture used, so students
+                  recognize it and you can verify it.
+                </>,
+                <>
+                  <strong>Add a practice mode.</strong> Each page can hide its
+                  answers, create a random problem, and go back to the class
+                  data. Some pages also print a worksheet and its solutions.
+                </>,
+                <>
+                  <strong>Keep the math apart from the page.</strong> Each
+                  demo’s calculations live in their own file, separate from
+                  the code that draws the screen. That makes the math easier
+                  for the tool to check and for you to trust.
+                </>,
+              ]}
+            />
+
+            <h3 className="pt-4 text-xl font-semibold text-stone-900">
+              Getting it on the web
+            </h3>
+            <p>
+              The code lives in a GitHub repository, and a hosting service
+              called Vercel is connected to it. Each time a change is pushed
+              to GitHub, Vercel publishes the new version about a minute
+              later. You need an account with each. The tool can walk you
+              through setting both up, and after that, publishing is part of
+              asking for a change.
+            </p>
+            <p>
+              One caution before you make your own code public: if your demos
+              reproduce a textbook’s examples or figures, check what your
+              publisher allows.
+            </p>
+
+            <h3 className="pt-4 text-xl font-semibold text-stone-900">
+              How the site and the study buddy work together
+            </h3>
+            <p>
+              The study buddy in Part 3 works in text and cannot show a
+              picture. The demos draw the pictures, and they show answers,
+              but they never check a student’s work. So the study buddy sends
+              students here for anything visual, and students bring their
+              work on a random problem back to the study buddy to have it
+              checked.
+            </p>
+          </div>
+        </article>
+
+        {/* ── Part 3 ─────────────────────────────────────────────────── */}
+        <article
+          id="study-buddy"
+          className="mt-14 scroll-mt-6 border-t border-stone-200 pt-12"
+        >
+          <p className="mb-1 text-xs font-semibold tracking-widest text-garnet-800 uppercase">
+            Part 3
+          </p>
+          <h2 className="mb-4 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+            Building a study buddy
+          </h2>
+
+          <div className="space-y-4 text-[15px] leading-relaxed text-stone-700">
+            <p>
+              A study buddy is a chat agent that coaches students for one
+              exam. It gets a long set of instructions (the system prompt) and
+              a set of course files it can search. Students use it to find
+              their weak spots, practice at exam difficulty, and have their
+              work checked.
+            </p>
+            <p>
+              I built one for each exam in this course with an agentic coding
+              tool, Claude Code. The tool read my materials, asked me
+              questions, wrote the system prompt, and then tested the prompt
+              against simulated students. This page describes that process so
+              you can run it on your own course. It starts from the cleaned
+              files of Part 1. You also need a chat platform where the
+              finished agent will live.
+            </p>
+          </div>
+
+          <div className="mt-6 rounded-xl border border-garnet-200 bg-garnet-50 p-5 text-[15px] leading-relaxed text-stone-800">
+            <p className="mb-2 font-semibold text-garnet-950">
+              The main lesson
+            </p>
+            <p>
+              The wording of the prompt mattered less than the process that
+              produced it. Three things did the work: sources that had been
+              cleaned and checked, my own decisions about the exam, and
+              testing against simulated students. Most of the rules in the
+              finished prompts exist because a test showed the agent getting
+              something wrong.
+            </p>
+          </div>
+
+          <Stage n={1} title="Decide what goes in the prompt and what goes in files">
             <p>
               Most platforms give an agent two kinds of knowledge. The system
               prompt is read in full on every turn. Uploaded files are
@@ -461,7 +609,7 @@ export default function BehindTheScenes() {
             </p>
           </Stage>
 
-          <Stage n={3} title="Let the tool interview you">
+          <Stage n={2} title="Let the tool interview you">
             <p>
               Your materials do not contain the most important facts about
               your exam. The tool has to ask, and you should expect it to keep
@@ -486,7 +634,7 @@ export default function BehindTheScenes() {
             </p>
           </Stage>
 
-          <Stage n={4} title="Draft the prompt in sections">
+          <Stage n={3} title="Draft the prompt in sections">
             <p>
               My finished prompts run to several hundred lines. Each section
               is there to prevent a specific failure.
@@ -554,7 +702,7 @@ export default function BehindTheScenes() {
             />
           </Stage>
 
-          <Stage n={5} title="Test it with simulated students">
+          <Stage n={4} title="Test it with simulated students">
             <p>
               This is the stage that made the prompts trustworthy. The tool
               starts a second AI agent, gives it the draft prompt, and tells
@@ -611,7 +759,7 @@ export default function BehindTheScenes() {
             />
           </Stage>
 
-          <Stage n={6} title="Fix, then run it again">
+          <Stage n={5} title="Fix, then run it again">
             <p>
               A fix proves nothing until the same personas are re-run from the
               same openings. In my runs most fixes held. One over-corrected: a
