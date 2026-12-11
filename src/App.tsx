@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import Layout from './components/Layout'
 import Launcher from './pages/Launcher'
 import ComingSoon from './pages/ComingSoon'
+import BehindTheScenes from './pages/BehindTheScenes'
 import Ch1Productivity from './pages/demos/ch1'
 import SuppABreakEven from './pages/demos/supp-a'
 import Ch3ProcessAnalysis from './pages/demos/ch3'
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/ch10" element={<Ch10Inventory />} />
           <Route path="/ch14" element={<Ch14InventoryMetrics />} />
           <Route path="/ch15" element={<Ch15LogisticsManagement />} />
+          <Route path="/behind-the-scenes" element={<BehindTheScenes />} />
           <Route path="/:slug" element={<ComingSoon />} />
         </Routes>
       </Layout>

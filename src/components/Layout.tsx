@@ -30,8 +30,34 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
 
       <footer className="border-t border-stone-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-4 text-center text-xs text-stone-400 sm:px-6">
-          MGSC 395 · Operations Management · Darla Moore School of Business
+        <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-4 py-4 text-xs text-stone-400 sm:px-6">
+          <span>
+            MGSC 395 · Operations Management · Darla Moore School of Business
+          </span>
+          {/* quiet door to the instructor page: a shushing face */}
+          <Link
+            to="/behind-the-scenes"
+            title="Behind the scenes, for instructors"
+            aria-label="Behind the scenes, for instructors"
+            className="rounded-full p-1 text-stone-300 transition hover:bg-garnet-50 hover:text-garnet-800"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9.2" />
+              <path d="M8.2 9.6h1.6M14.2 9.6h1.6" />
+              <path d="M10.2 14.4h3.6" />
+              {/* the finger over the lips */}
+              <path d="M12 11.6v8" strokeWidth="2.6" />
+            </svg>
+          </Link>
         </div>
       </footer>
     </div>
