@@ -227,11 +227,25 @@ export default function BehindTheScenes() {
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <nav className="grid gap-4 sm:grid-cols-2">
           <a
+            href="#this-site"
+            className="rounded-xl border border-dashed border-stone-300 bg-white p-5 opacity-80"
+          >
+            <span className="text-xs font-semibold tracking-wide text-garnet-800 uppercase">
+              Part 1
+            </span>
+            <h2 className="mt-1 text-lg font-semibold text-stone-900">
+              Building this site
+            </h2>
+            <p className="mt-1 text-sm text-stone-600">
+              How the interactive demos were made. Coming soon.
+            </p>
+          </a>
+          <a
             href="#study-buddy"
             className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-garnet-300 hover:shadow-md"
           >
             <span className="text-xs font-semibold tracking-wide text-garnet-800 uppercase">
-              Part 1
+              Part 2
             </span>
             <h2 className="mt-1 text-lg font-semibold text-stone-900">
               Building a study buddy
@@ -241,26 +255,32 @@ export default function BehindTheScenes() {
               tested before students see it.
             </p>
           </a>
-          <a
-            href="#this-site"
-            className="rounded-xl border border-dashed border-stone-300 bg-white p-5 opacity-80"
-          >
-            <span className="text-xs font-semibold tracking-wide text-garnet-800 uppercase">
-              Part 2
-            </span>
-            <h2 className="mt-1 text-lg font-semibold text-stone-900">
-              Building this site
-            </h2>
-            <p className="mt-1 text-sm text-stone-600">
-              How the interactive demos were made. Coming soon.
-            </p>
-          </a>
         </nav>
 
         {/* ── Part 1 ─────────────────────────────────────────────────── */}
-        <article id="study-buddy" className="scroll-mt-6 pt-12">
+        <article
+          id="this-site"
+          className="scroll-mt-6 pt-12"
+        >
           <p className="mb-1 text-xs font-semibold tracking-widest text-garnet-800 uppercase">
             Part 1
+          </p>
+          <h2 className="mb-4 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+            Building this site
+          </h2>
+          <p className="text-[15px] leading-relaxed text-stone-700">
+            How the interactive demos were made, and how you could make your
+            own. Coming soon.
+          </p>
+        </article>
+
+        {/* ── Part 2 ─────────────────────────────────────────────────── */}
+        <article
+          id="study-buddy"
+          className="mt-14 scroll-mt-6 border-t border-stone-200 pt-12"
+        >
+          <p className="mb-1 text-xs font-semibold tracking-widest text-garnet-800 uppercase">
+            Part 2
           </p>
           <h2 className="mb-4 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
             Building a study buddy
@@ -670,23 +690,6 @@ export default function BehindTheScenes() {
               />
             </div>
           </section>
-        </article>
-
-        {/* ── Part 2 ─────────────────────────────────────────────────── */}
-        <article
-          id="this-site"
-          className="mt-14 scroll-mt-6 border-t border-stone-200 pt-12"
-        >
-          <p className="mb-1 text-xs font-semibold tracking-widest text-garnet-800 uppercase">
-            Part 2
-          </p>
-          <h2 className="mb-4 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-            Building this site
-          </h2>
-          <p className="text-[15px] leading-relaxed text-stone-700">
-            How the interactive demos were made, and how you could make your
-            own. Coming soon.
-          </p>
         </article>
       </div>
     </div>
