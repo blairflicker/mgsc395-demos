@@ -53,15 +53,31 @@ My cleaned lecture notes are Markdown files in this folder: [path]. Read them al
 const FORK_PROMPT = `Clone https://github.com/blairflicker/mgsc395-demos into a new folder and run it on my
 computer so I can look at it.
 
-Then read my cleaned lecture notes in [path] and propose how to adapt the site to my
-course: which demos to keep, which to replace, which new ones to build, and what to
-rename (course name, colors, chapter list). Wait for my approval before you change
-anything.
+MY COURSE
+Replace each value in brackets with your own. The values shown are the ones on the
+original site.
+
+  Course number:           [MGSC 395]
+  Course name:             [Operations Management]
+  School or department:    [Darla Moore School of Business]
+  Home page label:         [Interactive Demo Portal]
+  Home page title:         [Operations Management, Hands-On]
+  Home page subtitle:      [One interactive demonstration for every chapter of MGSC 395.]
+  Browser tab title:       [MGSC 395 · Interactive Demos]
+  Demo group headings:     [Exam 1 Material, Exam 2 Material, Exam 3 Material]
+  Main color:              [garnet, #73000a]
+  My cleaned lecture notes are in this folder: [path]
+
+Read my lecture notes and propose how to adapt the site to my course: which demos to
+keep, which to replace, and which new ones to build. Wait for my approval before you
+change anything. Then use the values above everywhere the original ones appear: the
+header, the home page, the footer, the browser tab, the chapter list and the colors.
 
 Keep the site's structure: one page per demo, calculations in their own files, each
 demo opening with my lecture example, and a practice mode. Remove the pages I do not
-need, including the behind-the-scenes page. Check each demo's calculations against the
-worked example in my notes.
+need, including the behind-the-scenes page. Keep the LICENSE file, which is the one
+condition of reusing this code. Check each demo's calculations against the worked
+example in my notes.
 
 When I am happy with it, help me put it in my own GitHub repository and deploy it on
 Vercel. Walk me through any accounts I need.`
@@ -474,9 +490,12 @@ export default function BehindTheScenes() {
               >
                 github.com/blairflicker/mgsc395-demos
               </a>
-              . Your tool can copy all of it and adapt it to your course. Use
-              this when you teach similar material, or when you want the
-              layout and the practice mode without designing them again.
+              , under the MIT license: you may copy it, change it and use it
+              for your own course, as long as you keep the license file with
+              it. Use this when you teach similar material, or when you want
+              the layout and the practice mode without designing them again.
+              The prompt starts with a short worksheet for your course’s
+              name and titles. Fill it in before you paste.
             </p>
             <CopyBlock label="Prompt: adapt this site to my course" text={FORK_PROMPT} />
 
