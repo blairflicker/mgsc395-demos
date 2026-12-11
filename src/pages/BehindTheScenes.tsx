@@ -54,24 +54,34 @@ const FORK_PROMPT = `Clone https://github.com/blairflicker/mgsc395-demos into a 
 computer so I can look at it.
 
 MY COURSE
-Replace each value in brackets with your own. The values shown are the ones on the
-original site.
+Everything in this block is optional. I have filled in what I care about and left the
+rest blank.
 
-  Course number:           [MGSC 395]
-  Course name:             [Operations Management]
-  School or department:    [Darla Moore School of Business]
-  Home page label:         [Interactive Demo Portal]
-  Home page title:         [Operations Management, Hands-On]
-  Home page subtitle:      [One interactive demonstration for every chapter of MGSC 395.]
-  Browser tab title:       [MGSC 395 · Interactive Demos]
-  Demo group headings:     [Exam 1 Material, Exam 2 Material, Exam 3 Material]
-  Main color:              [garnet, #73000a]
-  My cleaned lecture notes are in this folder: [path]
+  Course number:           [        ]    original site: MGSC 395
+  Course name:             [        ]    original site: Operations Management
+  School or department:    [        ]    original site: Darla Moore School of Business
+  Home page label:         [        ]    original site: Interactive Demo Portal
+  Home page title:         [        ]    original site: Operations Management, Hands-On
+  Home page subtitle:      [        ]    original site: One interactive demonstration
+                                         for every chapter of MGSC 395.
+  Browser tab title:       [        ]    original site: MGSC 395 · Interactive Demos
+  Demo group headings:     [        ]    original site: Exam 1 Material, Exam 2
+                                         Material, Exam 3 Material
+  Main color:              [        ]    original site: garnet, #73000a
 
-Read my lecture notes and propose how to adapt the site to my course: which demos to
-keep, which to replace, and which new ones to build. Wait for my approval before you
-change anything. Then use the values above everywhere the original ones appear: the
-header, the home page, the footer, the browser tab, the chapter list and the colors.
+My cleaned lecture notes and syllabus are in this folder: [path]
+
+Read my lecture notes and syllabus. For every line above that I left blank, work out
+the best value from those files and from anything else in the folder. Where the files
+do not say, write something sensible in the style of the original. Ask me only when
+you cannot make a reasonable guess. Do not carry over an original value unless it is
+also true of my course.
+
+Then propose how to adapt the site: the value you chose for each line above, which
+demos to keep, which to replace, and which new ones to build. Wait for my approval
+before you change anything. After I approve, use those values everywhere the original
+ones appear: the header, the home page, the footer, the browser tab, the chapter list
+and the colors.
 
 Keep the site's structure: one page per demo, calculations in their own files, each
 demo opening with my lecture example, and a practice mode. Remove the pages I do not
@@ -87,7 +97,10 @@ const KICKOFF_PROMPT = `I teach [course]. I want to build an AI study buddy that
 uploaded files, and it [can / cannot] display equations.
 
 My cleaned lecture notes, worked homework solutions and syllabus are in this folder:
-[path]. They have already been converted and checked. Work through the stages below in
+[path]. They have already been converted and checked.
+
+Optional: I have a site of interactive demos. Its code is in [folder or GitHub address],
+and students reach it at [web address]. Delete this paragraph if you have no such site. Work through the stages below in
 order. Stop at the end of each stage and wait for me.
 
 STAGE 1 - DECIDE WHAT GOES WHERE
@@ -112,6 +125,11 @@ away; response length and format; tone; and boundaries. Wherever you can, write 
 checkable operation (a table, a numbered check, an explicit gate) and not a principle.
 Anything the agent attributes to me must come from a file, and when a search finds
 nothing it must say so.
+If I gave you a demo site above, read its code and add a section to the prompt that
+lists each demo page, its address and what it shows. The section tells the agent to
+send students there for anything that depends on a picture, and to have them create a
+random problem on the page, hide the answers, work it, and bring their work back to be
+checked. The agent must never pretend to show a picture itself.
 
 STAGE 4 - TEST IT WITH SIMULATED STUDENTS
 Write four to six student personas, each aimed at one way the agent could fail: one who
@@ -495,7 +513,10 @@ export default function BehindTheScenes() {
               it. Use this when you teach similar material, or when you want
               the layout and the practice mode without designing them again.
               The prompt starts with a short worksheet for your course’s
-              name and titles. Fill it in before you paste.
+              name, titles and color. Fill in the lines you care about and
+              leave the rest blank. The prompt tells the tool to work out
+              the blank ones from your lecture notes and syllabus and to
+              show you its choices before it changes anything.
             </p>
             <CopyBlock label="Prompt: adapt this site to my course" text={FORK_PROMPT} />
 
@@ -575,7 +596,9 @@ export default function BehindTheScenes() {
               prompt. It lists each demo page and what it shows, and tells
               the agent to send students here for anything visual. It also
               tells the agent to have students create a random problem here,
-              hide the answers, and bring their work back to be checked.
+              hide the answers, and bring their work back to be checked. The
+              study buddy prompt at the end of Part 3 asks for this section
+              if you tell it where your demo site is.
             </p>
           </div>
         </article>
