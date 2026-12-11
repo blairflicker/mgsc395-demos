@@ -191,6 +191,18 @@ function Bullets({ items }: { items: React.ReactNode[] }) {
   )
 }
 
+function Steps({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-garnet-800">
+      {items.map((item, i) => (
+        <li key={i} className="pl-1">
+          {item}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 /* ── Page ──────────────────────────────────────────────────────────────── */
 
 export default function BehindTheScenes() {
@@ -295,33 +307,36 @@ export default function BehindTheScenes() {
               set of source files was the foundation for everything that
               followed.
             </p>
-            <p>
-              Start from your original files. If your lectures are PowerPoint
-              slides, point the tool at the slide files themselves. It can
-              pull out the text, the speaker notes and the tables directly.
-              If you also export each deck to PDF, it can look at the slides
-              and catch equations and diagrams that are not stored as text.
-              This is more faithful than pasting slides into a chat window and
-              asking for the text, which is how my own files began.
-            </p>
-            <p>
-              Slides rarely hold everything you say in class. Plan to read
-              each converted file and add what is missing, or ask the tool to
-              list the places where a slide seems to depend on something said
-              aloud. The work has four parts.
-            </p>
-            <Bullets
+            <p>The work runs in this order.</p>
+            <Steps
               items={[
+                <>
+                  <strong>Gather the originals.</strong> Put your slide files,
+                  homework solutions and this term’s syllabus in one folder,
+                  and export each slide deck to PDF as well. Work from the
+                  slide files themselves. The tool can pull the text, speaker
+                  notes and tables out of them directly, which is more
+                  faithful than pasting slides into a chat window and asking
+                  for the text. That is how my own files began.
+                </>,
                 <>
                   <strong>Convert to clean text.</strong> Each lecture becomes
                   one plain-text file with real headings and one math notation
                   throughout. I used Markdown, and any simple text format
-                  works. One problem I found along the way: my files used the
-                  letter x for multiplication, sometimes in problems that also
-                  had a variable named x. The agent imitates the notation it
-                  sees, so its replies became confusing. The conversion now
-                  uses a multiplication sign that cannot be read as a
-                  variable.
+                  works. The PDF lets the tool look at each slide and catch
+                  equations and diagrams that are not stored as text. One
+                  problem I found along the way: my files used the letter x
+                  for multiplication, sometimes in problems that also had a
+                  variable named x. The agent imitates the notation it sees,
+                  so its replies became confusing. The conversion now uses a
+                  multiplication sign that cannot be read as a variable.
+                </>,
+                <>
+                  <strong>Add what you say aloud.</strong> Slides rarely hold
+                  the whole lecture. Ask the tool to list the places where a
+                  slide seems to depend on something spoken, then read each
+                  converted file and fill those in. No tool can do this part
+                  for you.
                 </>,
                 <>
                   <strong>Recompute everything.</strong> Every worked example
@@ -340,14 +355,19 @@ export default function BehindTheScenes() {
                   problems.
                 </>,
                 <>
-                  <strong>Record gaps; do not fill them.</strong> A topic on
-                  the agenda but absent from the notes, or an assigned problem
-                  with no solution on file, goes on a list of questions for
-                  you. The agent should never fill a gap from general
-                  knowledge.
+                  <strong>Resolve the gaps.</strong> A slide the tool could
+                  not read, a topic on the agenda but absent from the notes,
+                  or an assigned problem with no solution on file goes on a
+                  list of questions for you. The tool should never fill a gap
+                  from general knowledge.
                 </>,
               ]}
             />
+            <p>
+              Try it on one deck first. You will see what the converted file
+              looks like, and how much you need to add, before you commit a
+              whole course to it.
+            </p>
             <p>
               Two rules make this stage trustworthy. The tool reports and you
               decide, because some apparent errors are deliberate, such as a
